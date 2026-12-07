@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Test - Space Grotesk</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      background: #111618;
+      color: #F0F4F6;
+      padding: 2rem;
+      margin: 0;
+    }
+    
+    .test-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .test-block {
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #E88B4D;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    
+    .hero-test {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: #F0F4F6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .weight-test {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      margin: 0.5rem 0;
+      text-transform: uppercase;
+    }
+    
+    .info {
+      font-family: system-ui, sans-serif;
+      font-size: 0.875rem;
+      color: rgba(240,244,246,0.65);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.5rem; margin-bottom: 2rem;">
+      🔍 Space Grotesk Font Test
+    </h1>
+    
+    <!-- Main Hero Test -->
+    <div class="test-block">
+      <div class="label">Hero H1 (Weight 700)</div>
+      <div class="hero-test">
+        A FUTURE SANCTUARY<br>
+        THAT NEVER LOCKS YOU IN.
+      </div>
+      <div class="info">
+        font-family: 'Space Grotesk', sans-serif<br>
+        font-weight: 700<br>
+        font-size: clamp(2.1rem, 4.5vw, 3.5rem)
+      </div>
+    </div>
+    
+    <!-- Weight Comparison -->
+    <div class="test-block">
+      <div class="label">Weight Comparison</div>
+      
+      <div class="weight-test" style="font-weight: 400;">
+        Weight 400 (Regular) - A Future Sanctuary
+      </div>
+      
+      <div class="weight-test" style="font-weight: 500;">
+        Weight 500 (Medium) - A Future Sanctuary
+      </div>
+      
+      <div class="weight-test" style="font-weight: 600;">
+        Weight 600 (SemiBold) - A Future Sanctuary
+      </div>
+      
+      <div class="weight-test" style="font-weight: 700;">
+        Weight 700 (Bold) - A Future Sanctuary
+      </div>
+      
+      <div class="info">
+        All using font-family: 'Space Grotesk', sans-serif
+      </div>
+    </div>
+    
+    <!-- DevTools Check -->
+    <div class="test-block">
+      <div class="label">🛠️ Debug Instructions</div>
+      <ol style="font-family: system-ui, sans-serif; line-height: 1.8; color: rgba(240,244,246,0.85);">
+        <li>Open Browser DevTools (F12 atau Cmd+Opt+I)</li>
+        <li>Klik tab "Elements" atau "Inspector"</li>
+        <li>Klik hero text "A FUTURE SANCTUARY"</li>
+        <li>Lihat Computed Styles → font-family</li>
+        <li>Pastikan tertulis: <code style="background: rgba(232,139,77,0.1); padding: 0.2rem 0.5rem; border-radius: 3px;">"Space Grotesk", sans-serif</code></li>
+        <li>Cek font-weight: harus <code style="background: rgba(232,139,77,0.1); padding: 0.2rem 0.5rem; border-radius: 3px;">700</code></li>
+      </ol>
+    </div>
+    
+    <!-- Font Loading Check -->
+    <div class="test-block">
+      <div class="label">✅ Font Loading Status</div>
+      <div id="font-status" style="font-family: system-ui, sans-serif; color: rgba(240,244,246,0.85); line-height: 1.8;">
+        Checking fonts...
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Check if Space Grotesk is loaded
+    document.fonts.ready.then(() => {
+      const statusDiv = document.getElementById('font-status');
+      const fonts = [];
+      
+      document.fonts.forEach(font => {
+        if (font.family.includes('Space Grotesk')) {
+          fonts.push(`✓ ${font.family} ${font.weight} ${font.style} - ${font.status}`);
+        }
+      });
+      
+      if (fonts.length > 0) {
+        statusDiv.innerHTML = '<strong style="color: #5EEAD4;">✓ Space Grotesk loaded successfully!</strong><br><br>' + 
+                             fonts.join('<br>');
+      } else {
+        statusDiv.innerHTML = '<strong style="color: #EF4444;">✗ Space Grotesk NOT loaded</strong><br>' +
+                             'Check Network tab untuk melihat apakah font file ter-download.';
+      }
+    });
+  </script>
+</body>
+</html>

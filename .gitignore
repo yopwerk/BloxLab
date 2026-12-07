@@ -1,0 +1,14 @@
+# ─── BloxLab Landing Page .gitignore ───────────────────────
+# Runtime config — contains the Google Apps Script endpoint URL.
+# Never commit this file; each deployment keeps its own copy.
+config.js
+
+# macOS metadata
+.DS_Store
+
+# Editor/IDE folders
+.vscode/
+.idea/
+
+# Logs
+*.log
