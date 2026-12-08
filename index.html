@@ -1294,7 +1294,14 @@
   (simulated 1.1s success) until you add your URL.
   ──────────────────────────────────────────────────────────
 -->
-<script src="config.js"></script>
+<script>
+  // Google Apps Script endpoint — set inline so config.js is not required
+  window.BLOXLAB_CONFIG = {
+    scriptUrl: 'https://script.google.com/macros/s/AKfycbwzXdTLgKm0nQ8bWZFxALclYG_tsltaaraLe8tJMW1lNOqFzmAoOXTimxbhTeNlipmMMg/exec'
+  };
+  window.__BLOXLAB_SCRIPT_URL__ = window.BLOXLAB_CONFIG.scriptUrl;
+</script>
+<script src="config.js?v=2" onerror="void(0)"></script>
 <script src="main.js?v=7" defer></script>
 </body>
 </html>
